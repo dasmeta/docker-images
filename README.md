@@ -9,13 +9,24 @@ Those will build and push images under dasmeta/${IMAGE} in docker hub.
 
 ### Build and verify PHP-FPM 8.4.29
 
+```sh
 cd php-fpm
-docker login --username dasmetadeployer
 
-docker build --pull --platform linux/amd64 -t dasmeta/php-fpm:0.1.8-8.4 .
-docker run --rm dasmeta/php-fpm:0.1.8-8.4 php -v
-docker run --rm dasmeta/php-fpm:0.1.8-8.4 php-fpm -v
-docker push dasmeta/php-fpm:0.1.8-8.4
+docker build --pull --platform linux/amd64 -t dasmeta/php-fpm:0.1.9-8.4 .
+docker build --platform linux/amd64 --target builder -t dasmeta/php-fpm:0.1.9-8.4-build .
+docker run --rm dasmeta/php-fpm:0.1.9-8.4 php -v
+docker run --rm dasmeta/php-fpm:0.1.9-8.4 php-fpm -v
+docker run --rm dasmeta/php-fpm:0.1.9-8.4 php -m
+docker run --rm dasmeta/php-fpm:0.1.9-8.4 sh -ec '! command -v git && ! command -v ssh'
+```
+
+Publish both tags after reviewing the build and validation results.
+
+```sh
+docker login --username dasmetadeployer
+docker push dasmeta/php-fpm:0.1.9-8.4-build
+docker push dasmeta/php-fpm:0.1.9-8.4
+```
 
 ## Note
 You will need to manually create docker repository.
