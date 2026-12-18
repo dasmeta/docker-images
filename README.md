@@ -7,14 +7,15 @@ Contains preconfigured base images for different situations.
 
 Those will build and push images under dasmeta/${IMAGE} in docker hub.
 
-### Last time built by
+### Build and verify PHP-FPM 8.4.29
 
 cd php-fpm
 docker login --username dasmetadeployer
 
-docker build --pull --platform linux/amd64 -t dasmeta/php-fpm:0.1.7-8.4 .
-docker run --rm dasmeta/php-fpm:0.1.7-8.4 php -v
-docker push dasmeta/php-fpm:0.1.7-8.4
+docker build --pull --platform linux/amd64 -t dasmeta/php-fpm:0.1.8-8.4 .
+docker run --rm dasmeta/php-fpm:0.1.8-8.4 php -v
+docker run --rm dasmeta/php-fpm:0.1.8-8.4 php-fpm -v
+docker push dasmeta/php-fpm:0.1.8-8.4
 
 ## Note
 You will need to manually create docker repository.

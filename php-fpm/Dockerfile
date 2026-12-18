@@ -1,5 +1,5 @@
 # Pinned to the patch release
-FROM php:8.4.27-fpm-trixie
+FROM php:8.4.29-fpm-trixie
 
 # Upgrade system packages to latest versions to reduce vulnerabilities
 RUN apt-get update && apt-get upgrade -y && apt-get install -y \
